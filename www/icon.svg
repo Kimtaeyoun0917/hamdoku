@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFE59E"/>
+      <stop offset="100%" stop-color="#FFB347"/>
+    </linearGradient>
+    <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F7B267"/>
+      <stop offset="100%" stop-color="#E08A3C"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="58" fill="url(#bg)"/>
+  <!-- Subtle Sudoku Grid Background -->
+  <g stroke="#FFF4D6" stroke-width="3" opacity="0.55">
+    <line x1="88" y1="24" x2="88" y2="232"/>
+    <line x1="168" y1="24" x2="168" y2="232"/>
+    <line x1="24" y1="88" x2="232" y2="88"/>
+    <line x1="24" y1="168" x2="232" y2="168"/>
+  </g>
+  <!-- Ears -->
+  <circle cx="72" cy="74" r="30" fill="#D97D2B"/>
+  <circle cx="72" cy="74" r="17" fill="#FFAEBC"/>
+  <circle cx="184" cy="74" r="30" fill="#D97D2B"/>
+  <circle cx="184" cy="74" r="17" fill="#FFAEBC"/>
+  <!-- Head & Chubby Cheeks -->
+  <ellipse cx="128" cy="134" rx="76" ry="68" fill="url(#fur)"/>
+  <circle cx="78" cy="152" r="38" fill="#FFF7EB"/>
+  <circle cx="178" cy="152" r="38" fill="#FFF7EB"/>
+  <ellipse cx="128" cy="154" rx="64" ry="50" fill="#FFF7EB"/>
+  <!-- Forehead Blaze -->
+  <path d="M128 66 L106 112 Q128 122 150 112 Z" fill="#D97D2B" opacity="0.65"/>
+  <!-- Blush -->
+  <ellipse cx="76" cy="150" rx="15" ry="10" fill="#FF8FA3" opacity="0.65"/>
+  <ellipse cx="180" cy="150" rx="15" ry="10" fill="#FF8FA3" opacity="0.65"/>
+  <!-- Eyes -->
+  <circle cx="96" cy="126" r="11" fill="#2D1E17"/>
+  <circle cx="92" cy="122" r="4" fill="#FFFFFF"/>
+  <circle cx="160" cy="126" r="11" fill="#2D1E17"/>
+  <circle cx="156" cy="122" r="4" fill="#FFFFFF"/>
+  <!-- Nose & Smile -->
+  <ellipse cx="128" cy="138" rx="7" ry="5" fill="#FF758F"/>
+  <path d="M116 147 Q122 155 128 147 Q134 155 140 147" fill="none" stroke="#5C3A21" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Sunflower Seed Held in Paws -->
+  <g transform="translate(128, 196)">
+    <path d="M0 -24 C16 -14 18 12 0 24 C-18 12 -16 -14 0 -24 Z" fill="#3D2B1F" stroke="#FFF" stroke-width="2.5"/>
+    <path d="M0 -18 C6 -8 6 8 0 18" fill="none" stroke="#EDE0D4" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="-20" cy="2" r="11" fill="#FFE8D6" stroke="#D97D2B" stroke-width="2.5"/>
+    <circle cx="20" cy="2" r="11" fill="#FFE8D6" stroke="#D97D2B" stroke-width="2.5"/>
+  </g>
+</svg>

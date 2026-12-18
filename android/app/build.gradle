@@ -1,0 +1,68 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.hamdoku.puzzle'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.hamdoku.puzzle"
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName "1.0.0"
+    }
+
+    signingConfigs {
+        release {
+            def ksPropsFile = rootProject.file("keystore.properties")
+            def envStore = System.getenv("SIGNING_STORE_FILE")
+            if (envStore != null && !envStore.trim().isEmpty()) {
+                storeFile file(envStore.trim())
+                storePassword System.getenv("SIGNING_STORE_PASSWORD")
+                keyAlias System.getenv("SIGNING_KEY_ALIAS")
+                keyPassword System.getenv("SIGNING_KEY_PASSWORD")
+            } else if (ksPropsFile.exists()) {
+                def props = new Properties()
+                ksPropsFile.withReader('UTF-8') { props.load(it) }
+                def sf = props.getProperty("storeFile") ?: props.getProperty("\uFEFFstoreFile")
+                if (sf != null && !sf.trim().isEmpty()) {
+                    storeFile rootProject.file(sf.trim())
+                    storePassword props.getProperty("storePassword")?.trim()
+                    keyAlias props.getProperty("keyAlias")?.trim()
+                    keyPassword props.getProperty("keyPassword")?.trim()
+                }
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            signingConfig signingConfigs.release
+        }
+        debug {
+            if (signingConfigs.release.storeFile != null) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// 빌드할 때마다 루트의 최신 www/ 웹 자산을 APK assets/www/로 자동 동기화
+tasks.register('syncWebAssets', Copy) {
+    from('../../www')
+    into('src/main/assets/www')
+}
+
+preBuild.dependsOn(syncWebAssets)
+
+dependencies {
+}

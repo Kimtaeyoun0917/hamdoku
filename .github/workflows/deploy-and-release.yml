@@ -1,0 +1,103 @@
+name: Deploy Web OTA & Build Signed Android APK
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "hamdoku-deploy"
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    env:
+      HAS_KEYSTORE: ${{ secrets.SIGNING_KEYSTORE_BASE64 != '' }}
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Auto-stamp OTA build number in www/version.json
+        run: |
+          node -e '
+            const fs = require("fs");
+            const p = "www/version.json";
+            const v = JSON.parse(fs.readFileSync(p, "utf8"));
+            const ciBuild = 100 + Number(process.env.GITHUB_RUN_NUMBER || 1);
+            v.webBuild = Math.max(Number(v.webBuild || 1), ciBuild);
+            v.commit = (process.env.GITHUB_SHA || "").slice(0, 7);
+            v.releasedAt = new Date().toISOString();
+            fs.writeFileSync(p, JSON.stringify(v, null, 2) + "\n");
+            console.log("Stamped version.json:", v);
+          '
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Web OTA artifact for GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./www
+
+      - name: Deploy to GitHub Pages (Live OTA Server)
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Decode Android Release Keystore
+        if: env.HAS_KEYSTORE == 'true'
+        run: |
+          echo "${{ secrets.SIGNING_KEYSTORE_BASE64 }}" | base64 --decode > android/hamdoku-release.jks
+          {
+            echo "storeFile=hamdoku-release.jks"
+            echo "storePassword=${{ secrets.SIGNING_STORE_PASSWORD }}"
+            echo "keyAlias=${{ secrets.SIGNING_KEY_ALIAS }}"
+            echo "keyPassword=${{ secrets.SIGNING_KEY_PASSWORD }}"
+          } > android/keystore.properties
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build Signed Release APK
+        if: env.HAS_KEYSTORE == 'true'
+        working-directory: android
+        run: |
+          chmod +x ./gradlew
+          ./gradlew assembleRelease --no-daemon
+          cp app/build/outputs/apk/release/app-release.apk ../HamDoku.apk
+
+      - name: Publish Signed APK to GitHub Releases
+        if: env.HAS_KEYSTORE == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VER=$(node -p "require('./www/version.json').version")
+          BUILD=$(node -p "require('./www/version.json').webBuild")
+          TAG="v${VER}"
+          NOTES="🐹 **햄도쿠 (HamDoku) v${VER} (Build #${BUILD})**\n\n- 📱 안드로이드 설치 파일: 아래 **HamDoku.apk** 다운로드\n- 🔄 기존 APK 설치 사용자는 앱을 실행하면 재설치 없이 자동으로 최신 업데이트가 반영됩니다!\n- 🌐 웹 바로 플레이: https://kimtaeyoun0917.github.io/hamdoku/"
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" HamDoku.apk www/version.json --clobber
+            gh release edit "$TAG" --latest --notes "$(printf "$NOTES")"
+          else
+            gh release create "$TAG" HamDoku.apk www/version.json \
+              --title "햄도쿠 (HamDoku) $TAG" \
+              --notes "$(printf "$NOTES")" \
+              --latest
+          fi

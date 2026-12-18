@@ -1,0 +1,18 @@
+{
+  "name": "햄도쿠: 햄스터 스도쿠 두뇌 퍼즐",
+  "short_name": "햄도쿠",
+  "description": "왕초보(4x4)부터 최고수(9x9)까지! 귀여운 햄찌와 함께하는 단계별 스도쿠 두뇌 퍼즐",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF9EE",
+  "theme_color": "#F59E0B",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

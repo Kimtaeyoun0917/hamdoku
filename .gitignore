@@ -1,0 +1,22 @@
+# Signing secrets & local machine configs
+*.jks
+*.keystore
+android/keystore.properties
+android/local.properties
+
+# Build outputs & caches
+android/.gradle/
+android/build/
+android/app/build/
+android/app/src/main/assets/www/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+node_modules/

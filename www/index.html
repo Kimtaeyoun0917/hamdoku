@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#F59E0B" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>햄도쿠: 햄스터 스도쿠 두뇌 퍼즐</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- OTA / APK 자동 업데이트 알림 배너 -->
+    <div id="updateBanner" class="update-banner hidden">
+      <span id="updateBannerText">🌻 새 업데이트가 준비되었어요!</span>
+      <button id="updateApplyBtn" type="button">자동 반영</button>
+    </div>
+
+    <!-- ==================== 1. 홈 / 단계 선택 화면 ==================== -->
+    <section id="homeScreen">
+      <header class="home-topbar">
+        <div class="brand-pill">
+          <img src="./icon.svg" alt="햄도쿠 아이콘" class="brand-icon" />
+          <div>
+            <span class="brand-title">햄도쿠</span>
+            <span id="appVersionBadge" class="brand-ver">v1.0.0</span>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button id="howToBtn" class="icon-btn" type="button" title="게임 방법">❓</button>
+          <button id="soundToggleHome" class="icon-btn" type="button" title="효과음">🔊</button>
+          <button id="themeToggleHome" class="icon-btn" type="button" title="밤햄찌 모드">🌙</button>
+        </div>
+      </header>
+
+      <!-- 메인 햄찌 마스코트 카드 -->
+      <div class="hero-card">
+        <div id="heroMascotTap" class="mascot-avatar-wrap" title="햄찌 쓰다듬기">
+          <div id="heroMascotSvg" class="mascot-svg"></div>
+        </div>
+        <div class="hero-info">
+          <div id="playerRankChip" class="rank-chip">🍼 아기 햄찌</div>
+          <div id="heroGreeting" class="hero-greeting">오늘도 말랑말랑 두뇌 쳇바퀴 돌려볼까요? 찍찍!</div>
+          <div class="hero-stats-row">
+            <span class="stat-badge">🌻 <span id="seedCountText">50</span>개</span>
+            <span class="stat-badge">⭐ <span id="totalStarsText">0</span> / 18</span>
+            <span class="stat-badge">🏅 <span id="totalClearsText">0</span>회 클리어</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 이어하기 버튼 (진행 중인 퍼즐이 있을 때만 표시) -->
+      <button id="resumeGameBtn" class="resume-btn hidden" type="button">
+        <span id="resumeBtnLabel">▶️ 진행 중인 퍼즐 이어하기</span>
+        <span>계속 →</span>
+      </button>
+
+      <!-- 초보 -> 최고수 정복 진행률 -->
+      <div class="roadmap-bar-card">
+        <div class="roadmap-head">
+          <span>🐹 초보 → 최고수 정복 로드맵</span>
+          <span id="roadmapPercentText">0 / 6 단계 정복</span>
+        </div>
+        <div class="roadmap-track">
+          <div id="roadmapFill" class="roadmap-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- 단계 선택 리스트 -->
+      <div class="section-header">
+        <h2 class="section-title">🎯 단계별 두뇌 챌린지</h2>
+        <button id="openDexBtn" class="collection-open-btn" type="button">📖 햄찌 도감</button>
+      </div>
+
+      <div id="stagesList" class="stages-list"></div>
+
+      <footer class="home-footer">
+        <span id="otaStatusText">✅ 최신 버전 실행 중</span>
+        <button id="manualUpdateCheckBtn" class="ota-check-link" type="button">🔄 업데이트 확인</button>
+      </footer>
+    </section>
+
+    <!-- ==================== 2. 퍼즐 플레이 화면 ==================== -->
+    <section id="gameScreen" class="hidden">
+      <header class="game-topbar">
+        <button id="backToHomeBtn" class="back-btn" type="button">← 목록</button>
+        <div class="game-status-pills">
+          <span id="gameTierBadge" class="status-pill">🌱 초급</span>
+          <span id="mistakePill" class="status-pill">❤️ 0/4</span>
+          <span id="timerPill" class="status-pill">⏱️ 00:00</span>
+        </div>
+        <div class="top-actions">
+          <button id="pauseGameBtn" class="icon-btn" type="button" title="일시정지">⏸️</button>
+        </div>
+      </header>
+
+      <!-- 실시간 햄찌 코치 말풍선 -->
+      <div class="coach-bar">
+        <div id="coachFaceSvg" class="coach-face"></div>
+        <div id="coachBubbleText" class="coach-bubble">빈칸을 터치하고 아래 숫자 패드를 눌러보세요!</div>
+        <button id="symbolModeBtn" class="mode-switch-btn" type="button" title="숫자 / 간식 아이콘 전환">🌻 아이콘</button>
+      </div>
+
+      <!-- 스도쿠 보드 -->
+      <div class="board-wrap">
+        <div id="sudokuGrid" class="sudoku-grid"></div>
+      </div>
+
+      <!-- 도구 툴바 -->
+      <div class="tool-bar">
+        <button id="undoBtn" class="tool-btn" type="button">
+          <span class="tool-emoji">↩️</span>
+          <span class="tool-label">되돌리기</span>
+        </button>
+        <button id="eraseBtn" class="tool-btn" type="button">
+          <span class="tool-emoji">🧹</span>
+          <span class="tool-label">지우기</span>
+        </button>
+        <button id="memoToggleBtn" class="tool-btn" type="button">
+          <span id="memoStateBadge" class="tool-badge">OFF</span>
+          <span class="tool-emoji">✏️</span>
+          <span class="tool-label">메모</span>
+        </button>
+        <button id="autoMemoBtn" class="tool-btn" type="button">
+          <span class="tool-badge">1회무료</span>
+          <span class="tool-emoji">✨</span>
+          <span class="tool-label">자동후보</span>
+        </button>
+        <button id="hintBtn" class="tool-btn" type="button">
+          <span id="hintCostBadge" class="tool-badge">💡3</span>
+          <span class="tool-emoji">🌻</span>
+          <span class="tool-label">논리힌트</span>
+        </button>
+      </div>
+
+      <!-- 숫자/아이콘 입력 패드 -->
+      <div id="numpadContainer" class="numpad"></div>
+    </section>
+  </div>
+
+  <!-- ==================== 클리어 결과 모달 ==================== -->
+  <div id="clearModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div id="clearModalEmoji" class="modal-emoji">🎉</div>
+      <h3 id="clearModalTitle" class="modal-title">스테이지 클리어!</h3>
+      <p id="clearModalDesc" class="modal-desc">햄찌의 볼주머니가 해바라기씨로 가득 찼어요!</p>
+      <div class="result-stats-grid">
+        <div class="result-box">
+          <div class="result-label">획득 별점</div>
+          <div id="clearStarsVal" class="result-val">⭐⭐⭐</div>
+        </div>
+        <div class="result-box">
+          <div class="result-label">클리어 시간</div>
+          <div id="clearTimeVal" class="result-val">01:24</div>
+        </div>
+        <div class="result-box">
+          <div class="result-label">보상 씨앗</div>
+          <div id="clearSeedsVal" class="result-val">+35 🌻</div>
+        </div>
+      </div>
+      <div class="modal-btn-col">
+        <button id="nextStageBtn" class="primary-btn" type="button">다음 단계 도전하기 →</button>
+        <button id="replayStageBtn" class="secondary-btn" type="button">같은 단계 새 퍼즐 하기</button>
+        <button id="clearHomeBtn" class="secondary-btn" type="button">메인 로비로 이동</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 실수 초과 / 일시정지 모달 ==================== -->
+  <div id="dialogModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div id="dialogEmoji" class="modal-emoji">⏸️</div>
+      <h3 id="dialogTitle" class="modal-title">잠시 쉬는 중</h3>
+      <p id="dialogDesc" class="modal-desc">햄찌가 물 한 모금 마시고 있어요!</p>
+      <div id="dialogButtons" class="modal-btn-col"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 햄찌 도감 모달 ==================== -->
+  <div id="dexModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-emoji">🐹</div>
+      <h3 class="modal-title">햄찌 칭호 도감</h3>
+      <p class="modal-desc">각 단계를 클리어하면 특별한 햄찌 파트너가 해금돼요!</p>
+      <div id="dexGrid" class="dex-grid"></div>
+      <button id="closeDexBtn" class="primary-btn" type="button">닫기</button>
+    </div>
+  </div>
+
+  <!-- 토스트 알림 -->
+  <div id="toastMsg" class="toast hidden"></div>
+
+  <script src="./sudoku.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

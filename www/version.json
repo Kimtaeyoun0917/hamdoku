@@ -1,0 +1,19 @@
+{
+  "version": "1.0.0",
+  "webBuild": 1,
+  "apkVersionCode": 1,
+  "releasedAt": "2026-12-18T17:05:00+09:00",
+  "repo": "Kimtaeyoun0917/hamdoku",
+  "pagesUrl": "https://kimtaeyoun0917.github.io/hamdoku/",
+  "apkDownloadUrl": "https://github.com/Kimtaeyoun0917/hamdoku/releases/latest/download/HamDoku.apk",
+  "changelog": "햄도쿠 v1.0.0 정식 출시! 왕초보(4×4)부터 최고수(9×9 극악)까지 6단계 두뇌 퍼즐, 논리 힌트, 햄찌 도감 및 GitHub 자동 업데이트 지원",
+  "files": [
+    "index.html",
+    "style.css",
+    "sudoku.js",
+    "app.js",
+    "icon.svg",
+    "manifest.json",
+    "version.json"
+  ]
+}

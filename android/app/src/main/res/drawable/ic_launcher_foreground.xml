@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Hamster Ears -->
+    <path
+        android:fillColor="#D97D2B"
+        android:pathData="M35,36m-10,0a10,10 0,1 1,20 0a10,10 0,1 1,-20 0" />
+    <path
+        android:fillColor="#FFAEBC"
+        android:pathData="M35,36m-5.5,0a5.5,5.5 0,1 1,11 0a5.5,5.5 0,1 1,-11 0" />
+    <path
+        android:fillColor="#D97D2B"
+        android:pathData="M73,36m-10,0a10,10 0,1 1,20 0a10,10 0,1 1,-20 0" />
+    <path
+        android:fillColor="#FFAEBC"
+        android:pathData="M73,36m-5.5,0a5.5,5.5 0,1 1,11 0a5.5,5.5 0,1 1,-11 0" />
+    <!-- Head -->
+    <path
+        android:fillColor="#F09848"
+        android:pathData="M28,55a26,23 0,1 0,52 0a26,23 0,1 0,-52 0" />
+    <!-- Chubby Cream Cheeks -->
+    <path
+        android:fillColor="#FFF7EB"
+        android:pathData="M24,62a13,12 0,1 0,26 0a13,12 0,1 0,-26 0" />
+    <path
+        android:fillColor="#FFF7EB"
+        android:pathData="M58,62a13,12 0,1 0,26 0a13,12 0,1 0,-26 0" />
+    <path
+        android:fillColor="#FFF7EB"
+        android:pathData="M32,63a22,17 0,1 0,44 0a22,17 0,1 0,-44 0" />
+    <!-- Blush -->
+    <path
+        android:fillColor="#FF8FA3"
+        android:pathData="M31,61a5,3.3 0,1 0,10 0a5,3.3 0,1 0,-10 0" />
+    <path
+        android:fillColor="#FF8FA3"
+        android:pathData="M67,61a5,3.3 0,1 0,10 0a5,3.3 0,1 0,-10 0" />
+    <!-- Eyes -->
+    <path
+        android:fillColor="#2D1E17"
+        android:pathData="M43,52m-3.6,0a3.6,3.6 0,1 1,7.2 0a3.6,3.6 0,1 1,-7.2 0" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M41.8,50.8m-1.3,0a1.3,1.3 0,1 1,2.6 0a1.3,1.3 0,1 1,-2.6 0" />
+    <path
+        android:fillColor="#2D1E17"
+        android:pathData="M65,52m-3.6,0a3.6,3.6 0,1 1,7.2 0a3.6,3.6 0,1 1,-7.2 0" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M63.8,50.8m-1.3,0a1.3,1.3 0,1 1,2.6 0a1.3,1.3 0,1 1,-2.6 0" />
+    <!-- Nose -->
+    <path
+        android:fillColor="#FF758F"
+        android:pathData="M51.5,56.5a2.5,1.8 0,1 0,5 0a2.5,1.8 0,1 0,-5 0" />
+    <!-- Sunflower Seed -->
+    <path
+        android:fillColor="#3D2B1F"
+        android:pathData="M54,67C60,71 60,80 54,84C48,80 48,71 54,67Z" />
+</vector>
